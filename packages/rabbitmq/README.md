@@ -1,9 +1,9 @@
 # @rabelium/cqrs-rabbitmq
 
-Install with read access to the private GitHub repository:
+Use pnpm 12 with [GitHub read access](https://github.com/rabelium/nest-cqrs/blob/main/README.MD#install-from-private-github).
 
 ```sh
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/core' 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/rabbitmq'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/core' 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/rabbitmq'
 ```
 
 If core is already installed, pass just the adapter URL. Register once per Nest application context.

@@ -1,9 +1,9 @@
 # @rabelium/cqrs
 
-Install with read access to the private GitHub repository:
+Use pnpm 12 with [GitHub read access](https://github.com/rabelium/nest-cqrs/blob/main/README.MD#install-from-private-github).
 
 ```sh
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/core'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/core'
 ```
 
 NestJS request and event handlers with typed calls, deadlines, structured errors and an in-memory default. Import `CqrsModule.forRoot()` once. Inject `EventBus` and pair `execute()` with `@CommandHandler()` or `@QueryHandler()`. Pair `emit()` with `@EventHandler()`.
