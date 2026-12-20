@@ -18,7 +18,9 @@
     "test:brokers": "pnpm build && pnpm typecheck && node --require ./tests/compose.cjs --test tests/*.test.cjs",
     "clean": "node scripts/clean.cjs",
     "check:licenses": "pnpm -r licenses list --json | node scripts/check-licenses.cjs",
-    "check:security": "pnpm exec eslint packages examples --max-warnings=0 && pnpm check:licenses && pnpm audit --audit-level=moderate"
+    "check:security": "pnpm exec eslint packages examples --max-warnings=0 && pnpm check:licenses && pnpm audit --audit-level=moderate",
+    "verify:git": "pnpm build && node scripts/git-packages.cjs && node scripts/verify-git.cjs",
+    "verify:github": "pnpm build && node scripts/verify-git.cjs --remote"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,5 +1,5 @@
 import { connect, headers, NodeConnectionOptions, NatsConnection } from '@nats-io/transport-node';
-import { Transport, Receiver, Reporter, Route, namespace } from '@rabelium/cqrs';
+import { Transport, Receiver, Reporter, Route, namespace } from './protocol';
 
 export interface NatsTransportOptions {
   namespace?: string;

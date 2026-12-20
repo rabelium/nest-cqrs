@@ -22,7 +22,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "build": "node ../../scripts/clean.cjs redis && tsc -p tsconfig.json",
+    "build": "node ../../scripts/clean.cjs redis && tsc -p tsconfig.json && node ../../scripts/copy-protocol.cjs",
     "prepack": "pnpm run build"
   },
   "dependencies": {
@@ -50,5 +50,10 @@
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
+  },
+  "peerDependenciesMeta": {
+    "@rabelium/cqrs": {
+      "optional": true
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Kafka, KafkaConfig, Admin, Consumer, Producer, Partitioners } from 'kafkajs';
-import { Transport, Receiver, Reporter, Route, namespace } from '@rabelium/cqrs';
+import { Transport, Receiver, Reporter, Route, namespace } from './protocol';
 
 export interface KafkaTransportOptions {
   client: KafkaConfig;

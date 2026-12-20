@@ -1,6 +1,12 @@
 # @rabelium/cqrs-kafka
 
-Install alongside the matching version of `@rabelium/cqrs`. Register once per Nest application context.
+Install with read access to the private GitHub repository:
+
+```sh
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/core' 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/kafka'
+```
+
+If core is already installed, pass just the adapter URL. Register once per Nest application context.
 
 ```ts
 import { CqrsModule } from '@rabelium/cqrs';

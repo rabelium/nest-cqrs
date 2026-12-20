@@ -4,9 +4,35 @@ One NestJS module, two message operations. Use `execute()` for a command or quer
 
 This is a breaking prerelease. Read [MIGRATION.md](MIGRATION.md) before upgrading an existing deployment. The package names below refer to the workspace sources. Publishing is a separate step.
 
-## Try it locally
+## Install from private GitHub
 
-Use Node 24 (see `.nvmrc`) and pnpm 12.30.1. The private root builds six packages. Core uses in-memory delivery by default. The four-process example needs a disposable Redis 6.2+ instance.
+Use pnpm 12 and a GitHub SSH key with read access to `rabelium/nest-cqrs`. Grant the same access to any CI runner that installs your application. Run these commands in the consuming project. Quote the URLs so your shell passes the `&` to pnpm.
+
+For in-memory delivery, install core alone. Add any adapters you need. Each command below works independently.
+
+```sh
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/core'
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/redis'
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/nats'
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/rabbitmq'
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/mqtt'
+pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/kafka'
+```
+
+You can also install core and a transport together:
+
+```sh
+repo='git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/'
+pnpm add "${repo}core" "${repo}redis"
+```
+
+The `packages` branch contains compiled JavaScript, declarations and package metadata. There are no install scripts, manual builds or npm credentials required for these packages. Import them by their usual names, such as `@rabelium/cqrs` and `@rabelium/cqrs-redis`. Install core explicitly when you need the Nest module or event bus.
+
+Commit your application's `pnpm-lock.yaml` to keep installs reproducible. To pin an exact build in the URL itself, replace `#packages` with `#` followed by the full commit ID from the [packages branch](https://github.com/rabelium/nest-cqrs/commits/packages). Use the same revision for core and adapters. The `main` branch contains workspace sources for development.
+
+## Develop the library locally
+
+Use Node 24 (see `.nvmrc`) and pnpm 12.30.1. The private root builds six packages. The four-process example needs a disposable Redis 6.2+ instance.
 
 ```sh
 corepack enable
@@ -15,19 +41,12 @@ pnpm lint
 pnpm format:check
 pnpm test
 pnpm verify:packages
+pnpm verify:git
 ```
 
 The test command builds the packages and example, checks TypeScript contracts and runs the Node test suite. Live tests are conditional on broker environment variables. The package check uses the system tar command, packs each package and creates clean consumer installs outside the workspace. It checks driver isolation, compiles a strict TypeScript consumer for each package, then boots Nest and executes a query. It runs both CommonJS and ESM consumers on Nest 12 and checks the core package separately on Nest 10 and 11. Registry access or a populated cache is required.
 
-To try the prerelease in another application, build first and pack only the packages you need. For example, from the workspace root on macOS or Linux:
-
-```sh
-mkdir -p local-packages
-pnpm --dir packages/core pack --pack-destination "$PWD/local-packages"
-pnpm --dir packages/redis pack --pack-destination "$PWD/local-packages"
-```
-
-In a Nest application, pass both local `.tgz` paths to `pnpm add`. The two packages must use compatible versions. Keep the same major version for `@nestjs/core` and `@nestjs/common`.
+`pnpm verify:git` stages the compiled packages in the ignored `git-packages/` directory and tests individual and combined installs against a temporary Git repository. CI pushes the tested files to the `packages` branch after a successful main build. This branch is generated automatically. Make changes on `main` through pull requests. After CI finishes, run `pnpm verify:github` on the corresponding source revision to test the private SSH URLs against your local build.
 
 ### One entry point, four processes
 
@@ -122,7 +141,7 @@ Use an optional `EventBus<Messages>` registry for checked caller inputs, inferre
 
 ## Adapter choices
 
-Each adapter package uses the matching core as a peer. Configuration below shows the constructor argument. Use the same namespace and broker for communicating nodes.
+Each adapter declares core as an optional peer and includes its own copy of the transport contract and namespace validator. Configuration below shows the constructor argument. Use the same namespace and broker for communicating nodes.
 
 | Package suffix | Export and options | Routing and requirements |
 | --- | --- | --- |

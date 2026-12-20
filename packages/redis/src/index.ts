@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import Redis, { RedisOptions } from 'ioredis';
-import { Transport, Receiver, Reporter, Route, namespace } from '@rabelium/cqrs';
+import { Transport, Receiver, Reporter, Route, namespace } from './protocol';
 
 export interface RedisTransportOptions {
   url?: string;
