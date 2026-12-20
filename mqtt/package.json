@@ -1,0 +1,53 @@
+{
+  "name": "@rabelium/cqrs-mqtt",
+  "author": "Racem Zouaghi <racem.zouaghi@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rabelium/nest-cqrs.git",
+    "directory": "packages/mqtt"
+  },
+  "homepage": "https://github.com/rabelium/nest-cqrs",
+  "bugs": {
+    "url": "https://github.com/rabelium/nest-cqrs/issues"
+  },
+  "version": "0.1.0-alpha.0",
+  "description": "MQTT 5 transport for @rabelium/cqrs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "mqtt": "^5.18.0"
+  },
+  "peerDependencies": {
+    "@rabelium/cqrs": "^0.1.0-alpha.0"
+  },
+  "keywords": [
+    "nestjs",
+    "cqrs",
+    "command",
+    "query",
+    "event",
+    "domain-driven-design",
+    "ddd",
+    "mqtt"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependenciesMeta": {
+    "@rabelium/cqrs": {
+      "optional": true
+    }
+  },
+  "private": true
+}

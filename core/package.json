@@ -1,0 +1,49 @@
+{
+  "name": "@rabelium/cqrs",
+  "author": "Racem Zouaghi <racem.zouaghi@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rabelium/nest-cqrs.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/rabelium/nest-cqrs",
+  "bugs": {
+    "url": "https://github.com/rabelium/nest-cqrs/issues"
+  },
+  "version": "0.1.0-alpha.0",
+  "description": "Typed NestJS command, query and event handlers with in-memory delivery",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "reflect-metadata": "^0.2.2"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "rxjs": "^7.1.0"
+  },
+  "keywords": [
+    "nestjs",
+    "cqrs",
+    "command",
+    "query",
+    "event",
+    "domain-driven-design",
+    "ddd"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "private": true
+}
