@@ -25,7 +25,11 @@ Only one request handler may own a pattern in a process. Event listeners may sha
 
 The private root manages the pnpm workspace. The published core name stays @rabelium/cqrs. Choose one adapter and install it alongside core. In the workspace, depend on the selected packages via workspace:*. In an external project, consume matching releases or local tarballs from pnpm pack. Build core before packing adapters. No publication is required for local development.
 
-Nest 10 and 11 are declared as peers. The main suite runs on Nest 11. Package verification boots a separate Nest 10 consumer for core. Use Node 22.14 or newer for development. The package runtime floor is Node 20 except for the NATS adapter, which requires Node 22. Check each driver against the target runtime.
+Nest 10, 11 and 12 are supported. Match the majors of `@nestjs/core` and `@nestjs/common`. The workspace builds with Node 24, pnpm 12 and TypeScript 7. Package verification runs CommonJS and ESM clients with Nest 12 and checks core on Nest 10 and 11.
+
+Nest 12 ships ESM packages. Use Node 20.19.x or Node 22.12+ to load them from CommonJS. NATS requires Node 22.12+. Use `module: "NodeNext"` and matching module resolution in TypeScript consumers. See the [Nest migration guide](https://docs.nestjs.com/migration-guide) before upgrading an application.
+
+The Redis adapter uses ioredis 6. The RabbitMQ adapter uses amqplib 2 with built-in TypeScript declarations. Remove `@types/amqplib` when upgrading an application that uses amqplib 2. Recheck custom driver options against the updated types.
 
 Move broker connection settings into the adapter constructor. Use client for ioredis, NATS, MQTT and KafkaJS client options. RabbitMQ accepts url and prefetch. Move static NATS headers to the top-level `headers` field of `NatsTransport`. Each bus requires a new transport instance. Custom queue names, raw Subject lifecycle methods, vendor-specific convenience methods and driver re-exports from the original release are removed. Check for these usages before migrating. Test each broker configuration on a disposable instance.
 

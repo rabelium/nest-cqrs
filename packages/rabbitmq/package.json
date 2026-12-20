@@ -19,15 +19,14 @@
     "dist"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "build": "node ../../scripts/clean.cjs rabbitmq && tsc -p tsconfig.json",
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "amqplib": "^0.10.8",
-    "@types/amqplib": "^0.10.7"
+    "amqplib": "^2.4.4"
   },
   "devDependencies": {
     "@rabelium/cqrs": "workspace:*"

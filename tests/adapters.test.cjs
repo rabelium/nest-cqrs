@@ -1,3 +1,4 @@
+const deferred = require('./deferred.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
@@ -45,7 +46,7 @@ test('RabbitMQ waits for asynchronous work before ack, nacks failed delivery and
   });
   const { RabbitMqTransport } = load(t, 'rabbitmq', 'amqplib', { connect: async () => conn });
   const transport = new RabbitMqTransport();
-  const work = Promise.withResolvers();
+  const work = deferred();
   await transport.open(
     routes,
     async (route, body) => {

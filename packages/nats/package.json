@@ -19,7 +19,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "build": "node ../../scripts/clean.cjs nats && tsc -p tsconfig.json",

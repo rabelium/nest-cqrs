@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rabelium-check-'));
 const run = (cwd, ...args) =>
-  execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd, stdio: 'inherit' });
+  execFileSync(process.env.npm_execpath, args, { cwd, stdio: 'inherit' });
 try {
   const files = {};
   const packages = fs
@@ -55,7 +55,8 @@ try {
     kafka: ['kafkajs', 'KafkaTransport'],
   };
   require('node:assert/strict').deepEqual(packages, Object.keys(clients).sort());
-  for (const adapter of [...Object.keys(clients), 'nest10']) {
+  const legacy = { nest10: '^10.4.0', nest11: '^11.2.0' };
+  for (const adapter of [...Object.keys(clients), ...Object.keys(legacy)]) {
     const [driverName, exportName] = clients[adapter] ?? clients.core;
     const packageName = !driverName ? '@rabelium/cqrs' : '@rabelium/cqrs-' + adapter;
     const target = path.join(tmp, adapter);
@@ -64,7 +65,9 @@ try {
       ...peers,
       '@rabelium/cqrs': files.core,
       [packageName]: files[adapter] ?? files.core,
-      ...(adapter === 'nest10' ? { '@nestjs/core': '^10.4.0', '@nestjs/common': '^10.4.0' } : {}),
+      ...(legacy[adapter]
+        ? { '@nestjs/core': legacy[adapter], '@nestjs/common': legacy[adapter] }
+        : {}),
     };
     for (const [name, value] of Object.entries(deps))
       deps[name] = value.replace('file:./', 'file:../');
@@ -103,26 +106,31 @@ try {
       }
       main().catch(error => { console.error(error); process.exitCode = 1; });
     `;
-    fs.writeFileSync(path.join(target, 'check.ts'), check);
+    for (const source of ['check.cts', 'check.mts'])
+      fs.writeFileSync(path.join(target, source), check);
     const exec = (...args) =>
       execFileSync(process.execPath, args, { cwd: target, stdio: 'inherit' });
     exec(
-      require.resolve('typescript/bin/tsc'),
+      path.join(path.dirname(require.resolve('@typescript/native/package.json')), 'bin/tsc'),
       '--strict',
       '--module',
-      'Node16',
+      'NodeNext',
+      '--types',
+      'node',
       '--target',
       'ES2022',
       '--experimentalDecorators',
       '--emitDecoratorMetadata',
       '--lib',
       driverName === 'mqtt' ? 'ES2022,DOM' : 'ES2022',
-      'check.ts',
+      'check.cts',
+      'check.mts',
     );
-    exec('check.js');
+    exec('check.cjs');
+    exec('check.mjs');
   }
   console.log(
-    'All six tarballs and isolated consumers verified with Nest 11 and a Nest 10 core smoke test.',
+    'Verified all six tarballs with Nest 12 and core with Nest 10 and 11 in CommonJS and ESM.',
   );
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

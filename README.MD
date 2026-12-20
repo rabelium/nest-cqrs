@@ -6,7 +6,7 @@ This is a breaking prerelease. Read [MIGRATION.md](MIGRATION.md) before upgradin
 
 ## Try it locally
 
-Use Node 24 (see `.nvmrc`) and pnpm 11.25.0. The private root builds six packages. Core uses in-memory delivery by default. The four-process example needs a disposable Redis 6.2+ instance.
+Use Node 24 (see `.nvmrc`) and pnpm 12.30.1. The private root builds six packages. Core uses in-memory delivery by default. The four-process example needs a disposable Redis 6.2+ instance.
 
 ```sh
 corepack enable
@@ -17,7 +17,7 @@ pnpm test
 pnpm verify:packages
 ```
 
-The test command builds the packages and example, checks TypeScript contracts and runs the Node test suite. Live tests are conditional on broker environment variables. The package check uses the system tar command, packs each package and creates clean consumer installs outside the workspace. It checks driver isolation, compiles a strict TypeScript consumer for each package, then boots Nest and executes a query. It also checks the core package with Nest 10. Registry access or a populated cache is required.
+The test command builds the packages and example, checks TypeScript contracts and runs the Node test suite. Live tests are conditional on broker environment variables. The package check uses the system tar command, packs each package and creates clean consumer installs outside the workspace. It checks driver isolation, compiles a strict TypeScript consumer for each package, then boots Nest and executes a query. It runs both CommonJS and ESM consumers on Nest 12 and checks the core package separately on Nest 10 and 11. Registry access or a populated cache is required.
 
 To try the prerelease in another application, build first and pack only the packages you need. For example, from the workspace root on macOS or Linux:
 
@@ -44,7 +44,7 @@ The presentation CLI requests a user with a padded name. The application asks th
 
 ## NestJS application
 
-Install the core alongside Nest 10 or 11, RxJS 7 and reflect-metadata. Add only the desired adapter to each consuming package. Workspace development installs all drivers so they can be built and tested. A deployed consumer should depend on individual packages.
+Install the core alongside Nest 10, 11 or 12, RxJS 7.1+ and reflect-metadata 0.2.2. Use Node 20.19.x or Node 22.12+ for Nest 12 interoperability. NATS requires Node 22.12+. Add only the desired adapter to each consuming package. Workspace development installs all drivers so they can be built and tested. A deployed consumer should depend on individual packages.
 
 ```ts
 import { Injectable, Module } from '@nestjs/common';
@@ -128,7 +128,7 @@ Each adapter package uses the matching core as a peer. Configuration below shows
 | --- | --- | --- |
 | Core only | `MemoryTransport()` | One process, optional shared hub, round-robin requests |
 | `-redis` | `RedisTransport({ url, client, namespace, reclaimMs })` | Redis 6.2+, Streams group per request pattern, Pub/Sub for replies and events |
-| `-nats` | `NatsTransport({ client: { servers }, namespace, headers })` | Node 22+, Core NATS queue groups for requests, ephemeral delivery |
+| `-nats` | `NatsTransport({ client: { servers }, namespace, headers })` | Node 22.12+, Core NATS queue groups for requests, ephemeral delivery |
 | `-rabbitmq` | `RabbitMqTransport({ url, prefetch, namespace })` | Durable request queues, confirmed publication, exclusive event and reply queues |
 | `-mqtt` | `MqttTransport({ url, client, namespace })` | MQTT 5 broker supporting shared subscriptions, QoS 1, unique client IDs |
 | `-kafka` | `KafkaTransport({ client: { brokers }, namespace, partitions, replicationFactor })` | Topic per pattern, group per request pattern, unique event groups and instance reply topics |
@@ -167,6 +167,8 @@ The Redis suite also exercises recovery of abandoned work and launches four inde
 Implement the exported Transport interface with open, send and close. Open receives exact routes, an asynchronous receiver and an error reporter. Establish subscriptions before resolving. Start delivery asynchronously so open can finish before the first handler returns. Distribute request routes across workers, broadcast event routes and address replies only to their owner. Await the receiver before acknowledging work where supported. Close must release subscriptions and connections even after partial startup failure.
 
 ## Maintenance
+
+Builds use TypeScript 7 via the `@typescript/native` alias and NodeNext module resolution. The `typescript` alias provides the TypeScript 6 API for typescript-eslint 8. Use `pnpm exec tsc --version` to check the build compiler. The two versions follow [Microsoft’s side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
 
 `pnpm clean` removes compiled packages and examples. `pnpm test:coverage` writes `coverage/lcov.info` for the loaded JavaScript files. Set the broker environment variables to include all drivers. Run `pnpm check:security` for the same source, license and dependency checks used in CI.
 

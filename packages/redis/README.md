@@ -9,6 +9,6 @@ import { RedisTransport } from '@rabelium/cqrs-redis';
 CqrsModule.forRoot({ transport: new RedisTransport({ url: 'redis://localhost:6379' }) });
 ```
 
-Requires Redis 6.2 or newer. Set `reclaimMs` above your longest handler time. Streams retain unacknowledged requests for recovery. Events and replies use ephemeral Pub/Sub.
+Uses ioredis 6 and requires Redis 6.2 or newer. Set `reclaimMs` above your longest handler time. Streams retain unacknowledged requests for recovery. Events and replies use ephemeral Pub/Sub.
 
 See the [workspace guide](https://github.com/rabelium/nest-cqrs) for broker requirements and delivery behavior.
