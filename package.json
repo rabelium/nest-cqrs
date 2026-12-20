@@ -16,7 +16,9 @@
     "lint:fix": "pnpm lint --fix",
     "test:coverage": "pnpm build && pnpm typecheck && node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --experimental-test-coverage --test-coverage-include=\"packages/*/dist/**/*.js\" tests/*.test.cjs",
     "test:brokers": "pnpm build && pnpm typecheck && node --require ./tests/compose.cjs --test tests/*.test.cjs",
-    "clean": "node scripts/clean.cjs"
+    "clean": "node scripts/clean.cjs",
+    "check:licenses": "pnpm licenses list --json | node scripts/check-licenses.cjs",
+    "check:security": "pnpm exec eslint packages examples --max-warnings=0 && pnpm check:licenses && pnpm audit --audit-level=moderate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -24,6 +26,7 @@
     "@nestjs/core": "^11.1.0",
     "@types/node": "^22.15.0",
     "eslint": "^10.17.0",
+    "eslint-plugin-security": "^4.2.1",
     "globals": "^17.15.0",
     "prettier": "^3.5.0",
     "reflect-metadata": "^0.2.2",

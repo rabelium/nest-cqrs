@@ -32,14 +32,14 @@ function duration(ms: number) {
 function pattern(name: string) {
   if (
     typeof name !== 'string' ||
-    !/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/.test(name) ||
-    name.length > 140
+    name.length > 140 ||
+    !name.split('.').every(segment => /^[A-Za-z0-9_-]+$/.test(segment))
   )
     throw new Error(`Invalid CQRS pattern: ${name}`);
   return name;
 }
 const owned = new WeakSet<Transport>();
-const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** Bind all handlers before start(). Nest does both via EventBusExplorer. */
 export class EventBus<R extends Record<keyof R, Message<unknown, unknown>> = Registry> {
