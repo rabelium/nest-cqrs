@@ -168,7 +168,13 @@ Implement the exported Transport interface with open, send and close. Open recei
 
 ## Maintenance
 
-`pnpm clean` removes compiled packages and examples. `pnpm test:coverage` writes `coverage/lcov.info` for the loaded JavaScript files. Set the broker environment variables to include all drivers. Run `pnpm audit --audit-level=moderate` to check the dependency graph.
+`pnpm clean` removes compiled packages and examples. `pnpm test:coverage` writes `coverage/lcov.info` for the loaded JavaScript files. Set the broker environment variables to include all drivers. Run `pnpm check:security` for the same source, license and dependency checks used in CI.
+
+The Security workflow runs ESLint security rules on the library and examples. It audits the dependency graph at moderate severity and checks installed package licenses against the review policy in `scripts/check-licenses.cjs`. Exceptions from the original lockfile are scoped to exact versions. Review any new exceptions explicitly.
+
+GitHub CodeQL and Dependency Review run on public repositories. For a private organization repository, enable GitHub Code Security first and set the Actions repository variable `CODE_SECURITY_ENABLED` to `true`. On personal private repositories these two jobs are skipped. The portable checks above still run, but have different coverage from CodeQL.
+
+For protected branches, require pull requests and the checks `Test & Build`, `Source and license checks` and `Security Audit`. Keep force pushes and deletion disabled.
 
 CI runs the workspace checks, isolated installs and live broker tests. The manual **Prepare release candidate** workflow builds six review tarballs from the checked-in versions. It does not publish. The separate **Publish alpha packages** workflow requires a manual run on main and the exact reviewed alpha version. See the [migration and release checklist](MIGRATION.md).
 

@@ -250,7 +250,10 @@ test('invalid JavaScript input is rejected before routing', async t => {
   assert.throws(() => new EventBus({ timeoutMs: Infinity }), RangeError);
   const bus = new EventBus();
   t.after(() => bus.close());
-  assert.throws(() => bus.on(null, () => {}), /pattern/);
+  for (const invalid of [null, '', '.a', 'a.', 'a..b', 'a.*', 'a'.repeat(141)]) {
+    assert.throws(() => bus.on(invalid, () => {}), /pattern/);
+  }
+  bus.handle('prefix.' + 'x'.repeat(133), () => true);
   await bus.start();
   await assert.rejects(bus.execute(undefined), /pattern/);
   await assert.rejects(bus.execute('save', {}, { timeoutMs: 0 }), RangeError);

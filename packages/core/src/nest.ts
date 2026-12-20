@@ -36,6 +36,7 @@ export class EventBusExplorer implements OnApplicationBootstrap, OnModuleDestroy
       const prototype = Object.getPrototypeOf(instance);
       if (!prototype) continue;
       for (const key of this.scanner.getAllMethodNames(prototype)) {
+        // eslint-disable-next-line security/detect-object-injection -- Keys come from Nest’s prototype scanner, never from messages.
         const method = prototype[key];
         const binding = this.reflector.get<Binding>(META, method);
         if (!binding) continue;
