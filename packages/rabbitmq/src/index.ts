@@ -1,5 +1,5 @@
 import { connect, ChannelModel, ConfirmChannel, ConsumeMessage, Options } from 'amqplib';
-import { Transport, Receiver, Reporter, Route, namespace } from '@rabelium/cqrs';
+import { Transport, Receiver, Reporter, Route, namespace } from './protocol';
 
 export interface RabbitMqTransportOptions {
   url?: string | Options.Connect;

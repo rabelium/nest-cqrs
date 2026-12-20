@@ -1,5 +1,5 @@
 import { connectAsync, MqttClient, IClientOptions } from 'mqtt';
-import { Transport, Receiver, Reporter, Route, namespace } from '@rabelium/cqrs';
+import { Transport, Receiver, Reporter, Route, namespace } from './protocol';
 
 export interface MqttTransportOptions {
   url: string;

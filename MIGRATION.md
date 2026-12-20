@@ -23,7 +23,7 @@ Only one request handler may own a pattern in a process. Event listeners may sha
 
 ## Package changes
 
-The private root manages the pnpm workspace. The published core name stays @rabelium/cqrs. Choose one adapter and install it alongside core. In the workspace, depend on the selected packages via workspace:*. In an external project, consume matching releases or local tarballs from pnpm pack. Build core before packing adapters. No publication is required for local development.
+The private root manages the pnpm workspace. The published core name stays @rabelium/cqrs. Choose one adapter and install it alongside core. In the workspace, depend on the selected packages via workspace:*. In an external project, use the [private GitHub install commands](README.MD#install-from-private-github). Replace local tarball dependencies with Git URLs from the same `packages` branch revision and commit the updated lockfile. No manual build or registry publication is needed.
 
 Nest 10, 11 and 12 are supported. Match the majors of `@nestjs/core` and `@nestjs/common`. The workspace builds with Node 24, pnpm 12 and TypeScript 7. Package verification runs CommonJS and ESM clients with Nest 12 and checks core on Nest 10 and 11.
 
