@@ -1,3 +1,4 @@
+const deferred = require('./deferred.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { setTimeout: wait } = require('node:timers/promises');
@@ -162,7 +163,7 @@ test('inbound validation can reject an unsafe request before the handler runs', 
 });
 test('a queued request arriving during startup can make a nested request once ready', async t => {
   const { randomUUID } = require('node:crypto');
-  const ready = Promise.withResolvers();
+  const ready = deferred();
   class Queued extends MemoryTransport {
     async open(routes, receive, report) {
       await super.open(routes, receive, report);
@@ -186,8 +187,8 @@ test('a queued request arriving during startup can make a nested request once re
 });
 
 test('closing during startup releases late resources once and waits for cleanup', async () => {
-  const opening = Promise.withResolvers();
-  const cleanup = Promise.withResolvers();
+  const opening = deferred();
+  const cleanup = deferred();
   const calls = [];
   const transport = {
     async open() {
@@ -214,7 +215,7 @@ test('closing during startup releases late resources once and waits for cleanup'
 });
 
 test('a request expiring during validation cannot start a write', async t => {
-  const validate = Promise.withResolvers();
+  const validate = deferred();
   let writes = 0;
   const bus = new EventBus({ validate: () => validate.promise });
   t.after(() => bus.close());

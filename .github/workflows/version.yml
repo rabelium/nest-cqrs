@@ -9,8 +9,8 @@ jobs:
   pack:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
       - run: corepack enable
@@ -23,7 +23,7 @@ jobs:
           for package in core kafka mqtt nats rabbitmq redis; do
             pnpm --dir "packages/$package" pack --pack-destination "$RUNNER_TEMP/packages"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: cqrs-packages
           path: ${{ runner.temp }}/packages/*.tgz

@@ -1,7 +1,7 @@
 {
   "name": "rabelium-cqrs-workspace",
   "private": true,
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.14"
   },
@@ -17,21 +17,22 @@
     "test:coverage": "pnpm build && pnpm typecheck && node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --experimental-test-coverage --test-coverage-include=\"packages/*/dist/**/*.js\" tests/*.test.cjs",
     "test:brokers": "pnpm build && pnpm typecheck && node --require ./tests/compose.cjs --test tests/*.test.cjs",
     "clean": "node scripts/clean.cjs",
-    "check:licenses": "pnpm licenses list --json | node scripts/check-licenses.cjs",
+    "check:licenses": "pnpm -r licenses list --json | node scripts/check-licenses.cjs",
     "check:security": "pnpm exec eslint packages examples --max-warnings=0 && pnpm check:licenses && pnpm audit --audit-level=moderate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@nestjs/common": "^11.1.0",
-    "@nestjs/core": "^11.1.0",
-    "@types/node": "^22.15.0",
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@~7.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-security": "^4.2.1",
     "globals": "^17.15.0",
-    "prettier": "^3.5.0",
+    "prettier": "^3.10.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "typescript": "~5.9.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.76.0"
   }
 }

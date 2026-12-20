@@ -15,16 +15,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      - run: pnpm peers check
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm test:coverage
       - run: pnpm verify:packages
+      - name: Check compiled packages on supported Node runtimes
+        run: |
+          for version in 20.19.0 22.12.0 26; do
+            docker run --rm --network none -v "$PWD:/app:ro" -w /app "node:$version-alpine" \
+              sh -c 'node --version && node --test tests/*.test.cjs'
+          done
       - run: docker compose up -d --wait --wait-timeout 120
       - run: pnpm test:brokers
       - if: failure()
@@ -32,7 +39,7 @@ jobs:
       - if: always()
         run: docker compose down -v
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/lcov.info

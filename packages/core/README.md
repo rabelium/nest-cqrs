@@ -2,7 +2,7 @@
 
 NestJS request and event handlers with typed calls, deadlines, structured errors and an in-memory default. Import `CqrsModule.forRoot()` once. Inject `EventBus` and pair `execute()` with `@CommandHandler()` or `@QueryHandler()`. Pair `emit()` with `@EventHandler()`.
 
-Install alongside matching Nest 10 or 11 packages, RxJS 7 and reflect-metadata. Enable TypeScript decorators and decorator metadata in Nest applications.
+Install alongside matching Nest 10, 11 or 12 packages, RxJS 7.1+ and reflect-metadata 0.2.2. Use Node 20.19.x or Node 22.12+ to support the ESM packages in Nest 12. Enable TypeScript decorators and decorator metadata in Nest applications.
 
 For a standalone bus, register handlers before startup and always close the bus:
 

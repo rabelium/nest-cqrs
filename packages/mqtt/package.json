@@ -19,14 +19,14 @@
     "dist"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "build": "node ../../scripts/clean.cjs mqtt && tsc -p tsconfig.json",
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "mqtt": "^5.13.0"
+    "mqtt": "^5.18.0"
   },
   "devDependencies": {
     "@rabelium/cqrs": "workspace:*"
