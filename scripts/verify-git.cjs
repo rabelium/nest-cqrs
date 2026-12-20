@@ -1,4 +1,4 @@
-// Use real Git resolution, with an isolated local remote in CI and SSH on demand.
+// Use real Git resolution, with an isolated local remote in CI and GitHub on demand.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { tmpdir } = require('node:os');
@@ -39,7 +39,7 @@ function localRepo() {
 
 try {
   const url = process.argv.includes('--remote')
-    ? 'git+ssh://git@github.com/rabelium/nest-cqrs.git'
+    ? 'git+https://github.com/rabelium/nest-cqrs.git'
     : localRepo();
   for (const selection of [...names.map(name => [name]), names]) {
     const target = fs.mkdtempSync(join(scratch, 'consumer-'));

@@ -6,23 +6,29 @@ This is a breaking prerelease. Read [MIGRATION.md](MIGRATION.md) before upgradin
 
 ## Install from private GitHub
 
-Use pnpm 12 and a GitHub SSH key with read access to `rabelium/nest-cqrs`. Grant the same access to any CI runner that installs your application. Run these commands in the consuming project. Quote the URLs so your shell passes the `&` to pnpm.
+Use pnpm 12 with Git authenticated for read access to `https://github.com/rabelium/nest-cqrs.git`. Give your CI runner the same access. pnpm 12 can normalize GitHub URLs to HTTPS, including SSH URLs. If your machine uses only an SSH key, run this once to route just this repository through SSH.
+
+```sh
+git config --global url."git@github.com:rabelium/nest-cqrs.git".insteadOf "https://github.com/rabelium/nest-cqrs.git"
+```
+
+Run the install commands in your application. Quote each URL so your shell passes the `&` to pnpm. For Nest 12, use `"module": "NodeNext"` and `"moduleResolution": "NodeNext"` in TypeScript. See [migration notes](MIGRATION.md) for runtime requirements.
 
 For in-memory delivery, install core alone. Add any adapters you need. Each command below works independently.
 
 ```sh
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/core'
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/redis'
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/nats'
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/rabbitmq'
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/mqtt'
-pnpm add 'git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/kafka'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/core'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/redis'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/nats'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/rabbitmq'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/mqtt'
+pnpm add 'git+https://github.com/rabelium/nest-cqrs.git#packages&path:/kafka'
 ```
 
-You can also install core and a transport together:
+You can also install core and a transport together.
 
 ```sh
-repo='git+ssh://git@github.com/rabelium/nest-cqrs.git#packages&path:/'
+repo='git+https://github.com/rabelium/nest-cqrs.git#packages&path:/'
 pnpm add "${repo}core" "${repo}redis"
 ```
 
@@ -46,7 +52,7 @@ pnpm verify:git
 
 The test command builds the packages and example, checks TypeScript contracts and runs the Node test suite. Live tests are conditional on broker environment variables. The package check uses the system tar command, packs each package and creates clean consumer installs outside the workspace. It checks driver isolation, compiles a strict TypeScript consumer for each package, then boots Nest and executes a query. It runs both CommonJS and ESM consumers on Nest 12 and checks the core package separately on Nest 10 and 11. Registry access or a populated cache is required.
 
-`pnpm verify:git` stages the compiled packages in the ignored `git-packages/` directory and tests individual and combined installs against a temporary Git repository. CI pushes the tested files to the `packages` branch after a successful main build. This branch is generated automatically. Make changes on `main` through pull requests. After CI finishes, run `pnpm verify:github` on the corresponding source revision to test the private SSH URLs against your local build.
+`pnpm verify:git` stages the compiled packages in the ignored `git-packages/` directory and tests individual and combined installs against a temporary Git repository. CI pushes the tested files to the `packages` branch after a successful main build. This branch is generated automatically. Make changes on `main` through pull requests. After CI finishes, run `pnpm verify:github` on the corresponding source revision to test the private GitHub URLs against your local build.
 
 ### One entry point, four processes
 
