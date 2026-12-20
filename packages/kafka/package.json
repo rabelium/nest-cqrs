@@ -1,0 +1,54 @@
+{
+  "name": "@rabelium/cqrs-kafka",
+  "author": "Racem Zouaghi <racem.zouaghi@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rabelium/nest-cqrs.git",
+    "directory": "packages/kafka"
+  },
+  "homepage": "https://github.com/rabelium/nest-cqrs",
+  "bugs": {
+    "url": "https://github.com/rabelium/nest-cqrs/issues"
+  },
+  "version": "0.1.0-alpha.0",
+  "description": "Apache Kafka transport for @rabelium/cqrs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.cjs kafka && tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@rabelium/cqrs": "workspace:*"
+  },
+  "peerDependencies": {
+    "@rabelium/cqrs": "^0.1.0-alpha.0"
+  },
+  "keywords": [
+    "nestjs",
+    "cqrs",
+    "command",
+    "query",
+    "event",
+    "domain-driven-design",
+    "ddd",
+    "kafka"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  }
+}

@@ -1,0 +1,42 @@
+name: Publish alpha packages
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact reviewed alpha version to publish
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - name: Check release intent
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          test "$VERSION" = "$(node -p "require('./packages/core/package.json').version")"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm format:check
+      - run: docker compose up -d --wait --wait-timeout 120
+      - run: pnpm test:brokers
+      - if: always()
+        run: docker compose down -v
+      - run: pnpm verify:packages
+      - name: Publish the six checked packages
+        run: pnpm -r publish --access public --tag alpha
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
