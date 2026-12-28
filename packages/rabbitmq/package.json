@@ -26,7 +26,7 @@
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "amqplib": "^2.4.4"
+    "amqplib": "^2.4.5"
   },
   "devDependencies": {
     "@rabelium/cqrs": "workspace:*"
