@@ -24,8 +24,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@nestjs/common": "^12.7.3",
-    "@nestjs/core": "^12.7.3",
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@~7.1.2",
     "eslint": "^10.17.0",
